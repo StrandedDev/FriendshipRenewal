@@ -7,64 +7,362 @@
 
     <link rel="stylesheet" href="./css/index_styles.css">
 
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"/>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/html2canvas-pro/dist/html2canvas-pro.min.js"></script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Changa+One:ital@0;1&family=Patrick+Hand+SC&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+    
 </head>
-<body>
+<body class="gradient-bg min-h-screen">
 
 
-<!-- Done -->
-<section id="title-card">
-    <h1>Renew Subscription for This <i>Friendship</i> ?</h1>        
-</section>
 
-<section id="profile-wrapper">
-    <div class="profile-section">
-        <img src="./img/profile_candid.png" alt="Candidate Profile Picture">
+    
+<!-- Header -->
+<header class="text-center py-8 px-4">
+    <h1 class="text-4xl md:text-6xl font-extrabold text-white drop-shadow-lg">
+        Friendship Renewal
+    </h1>
+    <p class="text-white/80 mt-2 text-2xl">Renew your subscription for <span id="valid-year" class="text-lg font-bold">2</span> !</p>
+</header>
+
+
+
+
+<!-- Tab Navigation -->
+<nav class="max-w-2xl mx-auto px-4 mb-8">
+    <div
+        class="flex justify-between md:gap-2 rounded-full p-2 container backdrop-blur-md bg-white/30 border border-white/20 shadow-lg">
+        <button onclick="switchTab('friend')" id="tab-friend"
+            class="tab-btn tab-active text-sm lg:text-base px-3 md:px-6 py-3 rounded-full font-bold text-white transition-all duration-300 flex items-center gap-1 lg:gap-2">
+            <span class="h-6 w-6 bg-slate-200 text-slate-500 rounded-full hidden lg:block">1</span> Friend <i
+                class="fas fa-user"></i>
+        </button>
+        <button onclick="switchTab('package')" id="tab-package"
+            class="tab-btn text-sm lg:text-base px-3 md:px-6 py-3 rounded-full font-bold text-white/70 hover:bg-white/20 transition-all duration-300 flex items-center gap-1 lg:gap-2">
+            <span class="h-6 w-6 bg-slate-200 text-slate-500 rounded-full hidden lg:block">2</span> Package <i
+                class="fas fa-gift"></i>
+        </button>
+        <button onclick="switchTab('checkout')" id="tab-checkout"
+            class="tab-btn text-sm lg:text-base lg:text-md px-3 md:px-6 py-3 rounded-full font-bold text-white/70 hover:bg-white/20 transition-all duration-300 flex items-center gap-1 lg:gap-2">
+            <span class="h-6 w-6 bg-slate-200 text-slate-500 rounded-full hidden lg:block">3</span> Checkout <i
+                class="fas fa-credit-card"></i>
+        </button>
     </div>
-
-    <div>
-        <h1>Md Mostaqim Hasib</h1>
-    </div>
-
-    <div class="profile-section">
-        <table id="information-table">
-            <tr>
-                <td><b>Species</b></td>
-                <td>: Homo Spapiens</td>
-            </tr>
-            <tr>
-                <td><b>Expertise</b></td>
-                <td>: Problem Maker</td>
-            </tr>
-            <tr>
-                <td><b>Relationship</b></td>
-                <td>: Taken <i>as a joke</i></td>
-            </tr>
-            <tr>
-                <td><b>Skills</b></td>
-                <td>: Professional Sleeper</td>
-            </tr>
-        </table>
-    </div>
-
-    <div class="profile-section">
-        <button onclick="hideIntro()">Proceed</button>
-    </div>
-</section>
-
-<section id="indicator-panel">
-    <button class="bubble" data-step="1">Name</button>
-    <div class="bar" data-bar="1"></div>
-    <button class="bubble" data-step="2">Package</button>
-    <div class="bar" data-bar="2"></div>
-    <button class="bubble" data-step="3">Checkout</button>
-</section>
-
-<!-- Done -->
+</nav>
 
 
-    <script src="./js/script.js"></script>
+
+    
+<!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 pb-12">
+    
+        <!-- Tab 1: Friend -->
+        <section id="content-friend" class="tab-content">
+            <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl p-6 md:px-2 max-w-md mx-auto">
+                <div class="text-center">
+                    <div class="relative inline-block mb-3">
+                        <div
+                            class="w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-6 border-purple-500 shadow-xl mx-auto">
+                            <img src="./img/profile_candid.png" alt="Profile" class="w-full h-full object-cover">
+                        </div>
+                        <div
+                            class="absolute bottom-2 right-2 bg-green-500 w-8 h-8 rounded-full border-4 border-white flex items-center justify-center text-white text-base">
+                            &#x2605;</div>
+                    </div>
+    
+                    <h2 id="name" class="text-2xl font-bold text-gray-800 mb-2">Md. Mostaqim Hasib</h2>
+                    <p id="tagline" class="text-purple-600 font-semibold mb-2 font-['Patrick_Hand_SC'] text-xl">Premium
+                        Friend Since 2002</p>
+    
+                    <div class="text-left bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5 mb-3">
+                        <h3 class="font-bold text-gray-800 mb-4 flex items-center gap-2">
+                            <span>About Me</span>
+                        </h3>
+                        <ul class="space-y-3 text-gray-600 font-['Patrick_Hand_SC'] text-xl">
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-500">•</span>
+                                <span>Professional meme sender</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-500">•</span>
+                                <span>Available for emotional support</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-500">•</span>
+                                <span>Expert homework helper</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-500">•</span>
+                                <span>Experienced in roasting</span>
+                            </li>
+                            <li class="flex items-start gap-3">
+                                <span class="text-purple-500">•</span>
+                                <span>Will listen to nonsense talks</span>
+                            </li>
+                        </ul>
+                    </div>
+    
+                    <button onclick="switchTab('package')"
+                        class="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-4 px-10 rounded-full text-lg hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300 shadow-lg">
+                        Choose Package
+                    </button>
+                </div>
+            </div>
+        </section>
+    
+        <!-- Tab 2: Package -->
+        <section id="content-package" class="tab-content w-full hidden">
+            <h2 class="text-2xl md:text-3xl font-bold text-white text-center mb-8 lg:mb-24">Select Your Friendship Package
+            </h2>
+    
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Standard Package -->
+                <div onclick="selectPackage('standard')" id="pkg-standard"
+                    class="package-card bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 cursor-pointer transition-all duration-300 border-4 border-transparent hover:border-indigo-800">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full standard-gradient flex items-center justify-center">
+                            <span class="text-3xl">⭐</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Standard</h3>
+                        <p class="text-gray-500 mb-6">Basic Friendship</p>
+    
+                        <div class="text-left space-y-3 mb-6 font-['Patrick_Hand_SC'] text-xl">
+                            <div class="flex items-center gap-3 text-gray-400">
+                                <span class="text-green-500">✓</span>
+                                <span>5 Reels/week shared</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-400">
+                                <span>✗</span>
+                                <span>2 calls/month</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>2 homework help/month</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Birthday wishes</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-400">
+                                <span>✗</span>
+                                <span>Priority replies</span>
+                            </div>
+                        </div>
+    
+                        <button
+                            class="selectable w-full bg-gray-500 text-white font-bold py-3 rounded-full hover:bg-gray-600 transition-colors">
+                            Select Standard
+                        </button>
+                    </div>
+                </div>
+    
+                <!-- Gold Package (Most Popular) -->
+                <div onclick="selectPackage('gold')" id="pkg-gold" data-default="Select Gold"
+                    class="package-card bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 cursor-pointer transition-all duration-300 border-4 border-transparent relative md:-mt-4 md:mb-4 hover:border-indigo-800">
+                    <div
+                        class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-sm font-bold px-4 py-1 rounded-full min-w-40">
+                        🔥 Most Popular
+                    </div>
+                    <div class="text-center">
+                        <div
+                            class="w-16 h-16 mx-auto mb-4 rounded-full gold-gradient flex items-center justify-center pulse-glow">
+                            <span class="text-3xl">👑</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Gold</h3>
+                        <p class="text-orange-500 font-semibold mb-6">Best Value!</p>
+    
+                        <div class="text-left space-y-3 mb-6  font-['Patrick_Hand_SC'] text-xl">
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>35 reels/week shared</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>5 calls/month</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>5 homework help/month</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Birthday surprises</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Priority replies</span>
+                            </div>
+                        </div>
+    
+                        <button
+                            class="selectable w-full bg-gradient-to-r from-yellow-500 to-orange-500 text-white font-bold py-3 rounded-full hover:from-yellow-600 hover:to-orange-600 transition-colors">
+                            Select Gold
+                        </button>
+                    </div>
+                </div>
+    
+                <!-- Diamond Package -->
+                <div onclick="selectPackage('diamond')" id="pkg-diamond"
+                    class="package-card bg-white/95 backdrop-blur rounded-3xl shadow-xl p-6 cursor-pointer transition-all duration-300 border-4 border-transparent hover:border-indigo-800">
+                    <div class="text-center">
+                        <div class="w-16 h-16 mx-auto mb-4 rounded-full diamond-gradient flex items-center justify-center">
+                            <span class="text-3xl">💎</span>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-800 mb-2">Diamond</h3>
+                        <p class="text-blue-500 font-semibold mb-6">VIP Treatment</p>
+    
+                        <div class="text-left space-y-3 mb-6  font-['Patrick_Hand_SC'] text-xl">
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Unlimited EVERYTHING</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Unlimited calls</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Unlimited homework help</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>Monthly hangouts</span>
+                            </div>
+                            <div class="flex items-center gap-3 text-gray-600">
+                                <span class="text-green-500">✓</span>
+                                <span>3AM crisis support</span>
+                            </div>
+                        </div>
+    
+                        <button
+                            class="selectable w-full bg-gradient-to-r from-blue-500 to-cyan-400 text-white font-bold py-3 rounded-full hover:from-blue-600 hover:to-cyan-500 transition-colors">
+                            Select Diamond
+                        </button>
+                    </div>
+                </div>
+            </div>
+    
+            <div class="text-center mt-8">
+                <button onclick="switchTab('checkout')" id="proceed-btn"
+                    class="bg-green-400 text-white font-bold py-4 px-10 rounded-full text-lg hover:bg-green-700 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                    disabled>
+                    Proceed to Checkout →
+                </button>
+                <p id="selection-prompt" class="text-white/70 mt-3">Please select a package above</p>
+            </div>
+        </section>
+    
+<!-- Tab 3: Checkout -->
+    <section id="content-checkout" class="tab-content hidden">
+        <div class="bg-white/95 backdrop-blur rounded-3xl shadow-2xl py-4 px-2 md:p-10 max-w-2xl mx-auto">
+            <h2 class="text-xl md:text-3xl font-bold text-center text-gray-800 mb-6 mt-2">Enjoy Your Friendship Card</h2>
+        
+            <!-- Virtual Card -->
+            <div id="virtual-card-wrapper" class="p-2">
+                <div id="virtual-card"  class="virtual-card card-standard shadow-2xl p-3 md:p-6 text-white max-w-lg mx-auto">
+                    <div class="card-pattern">
+                        <svg width="100%" height="100%" xmlns="http://www.w3.org/2000/svg" class="absolute inset-0">
+                            <defs>
+                                <pattern id="dots" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+                                    <!-- Big dots -->
+                                    <circle cx="12" cy="48" r="2" fill="white" /> <!-- 20% 80% position -->
+                                    <circle cx="48" cy="12" r="2" fill="white" /> <!-- 80% 20% position -->
+                                    <!-- Small dots -->
+                                    <circle cx="24" cy="24" r="1" fill="white" /> <!-- 40% 40% -->
+                                    <circle cx="36" cy="36" r="1" fill="white" /> <!-- 60% 60% -->
+                                </pattern>
+                                </defs>
+                                <rect x="0" y="0" width="100%" height="100%" fill="url(#dots)" opacity="0.1" />
+                            </svg>
+                        </div>
+                        <div class="card-shine"></div>
+                    
+                        <div class="relative z-10">
+                            <div class="flex justify-between items-start mb-6">
+                                <div class="chip"></div>
+                                <div id="package-badge" class="bg-white/20 backdrop-blur px-3 py-1 rounded-full text-sm font-semibold">
+                                        STANDARD
+                                </div>
+                            </div>
+                        
+                            <div class="flex items-center gap-4 mb-6">
+                            <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-white/50">
+                                <img src="./img/profile_candid.png" alt="Profile" class="w-full h-full object-cover">
+                            </div>
+                            <div>
+                                <p class="text-white/70 text-xs">FRIENDSHIP MEMBER of</p>
+                                <p class="font-bold text-lg md:text-xl">Md. MOSTAQIM HASIB</p>
+                            </div>
+                        </div>
+                    
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p class="text-white/70 text-xs md:text-base text-center">VALID FROM</p>
+                                <p class="font-bold text-sm md:text-lg">JAN <span id="valid-from">2025</span></p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-white/70 text-xs md:text-base text-center">CARD NUMBER</p>
+                                <p class="font-mono text-sm md:text-lg">2026 8981 23</p>
+                            </div>
+                            <div>
+                                <p class="text-white/70 text-xs md:text-base text-center">VALID TILL</p>
+                                <p class="font-bold text-sm md:text-lg">DEC <span id="valid-to">2025</span></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        
+            <!-- Package Info -->
+            <div id="card-info" class="mt-8 text-center">
+                <h3 class="text-2xl font-bold text-gray-800 mb-2">Standard Package</h3>
+                <p class="text-gray-600 mb-4 text-center font-['Patrick_Hand_SC'] text-xl">Your friendship is renewed for <span id="current-year"></span>!</p>
+                <div class="bg-gradient-to-r from-purple-100 to-pink-50 rounded-xl p-4 text-left inline-block w-[90%]">
+                    <p class="font-semibold text-gray-700 mb-2 text-xl">Your Benefits:</p>
+                    <ul class="text-gray-600 text-sm space-y-1 font-['Patrick_Hand_SC'] text-xl">
+                        <li>• 10 reels/week shared</li>
+                        <li>• 2 homework help/month</li>
+                        <li>• Birthday wishes included</li>
+                    </ul>
+                </div>
+            </div>
+        
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-8">
+                <button id="download-btn" class="bg-gradient-to-r from-purple-600 to-pink-600 text-white font-bold py-3 px-8 rounded-full hover:from-purple-700 hover:to-pink-700 transform hover:scale-105 transition-all duration-300">
+                    Get Card
+                </button>
+                <button onclick="switchTab('package')" class="bg-gray-200 text-gray-700 font-bold py-3 px-8 rounded-full hover:bg-gray-300 transition-colors">
+                    Change Package
+                </button>
+            </div>
+        
+            <p class="text-center text-gray-400 text-sm mt-6 w-[90%] mx-auto">
+                This card is valid for one year from January <span id="valid-from-footer">2025</span> to December <span id="valid-to-footer">2025</span>
+            </p>
+        </div>
+    </section>
+
+</main>
+    
+
+
+
+<!-- Footer -->
+<footer class="text-center py-6 text-white/60">
+    <p>Made with &#10084; for friends</p>
+</footer>
+
+
+
+
+<script src="./js/script.js"></script>
+
 </body>
 </html>
