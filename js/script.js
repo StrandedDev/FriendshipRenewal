@@ -68,7 +68,6 @@ function selectPackage(pkg) {
 
     // Enable proceed button
     document.getElementById('proceed-btn').disabled = false;
-    // document.getElementById('selection-prompt').textContent = `${packages[pkg].name} package selected! ✨`;
     document.getElementById('selection-prompt').textContent = `${packages[pkg].name} package selected! ✨`;
     try {
         showToast("success", `${packages[pkg].name} Package Selected Successfully.`);
